@@ -1,6 +1,6 @@
 name: flutter_widget_watermark
 description: Apply widget-based watermarks to images with single, tiled, and multi-watermark layouts.
-version: 0.1.0
+version: 0.1.1
 homepage: https://github.com/iZenrix/flutter_widget_watermark
 repository: https://github.com/iZenrix/flutter_widget_watermark
 issue_tracker: https://github.com/iZenrix/flutter_widget_watermark/issues

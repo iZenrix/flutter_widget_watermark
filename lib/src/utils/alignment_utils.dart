@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 Offset resolveAlignedOffset({
@@ -18,5 +20,9 @@ Offset resolveAlignedOffset({
     _ => (canvasSize.height - childSize.height) / 2 + (alignment.y * (canvasSize.height - childSize.height) / 2),
   };
 
-  return Offset(x.clamp(0, canvasSize.width - childSize.width), y.clamp(0, canvasSize.height - childSize.height));
+  // A child larger than the canvas would make the upper bound negative, which
+  // clamp rejects; pin it to the top-left edge instead.
+  final double maxX = math.max(0.0, canvasSize.width - childSize.width);
+  final double maxY = math.max(0.0, canvasSize.height - childSize.height);
+  return Offset(x.clamp(0, maxX), y.clamp(0, maxY));
 }

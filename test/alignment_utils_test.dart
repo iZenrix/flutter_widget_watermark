@@ -41,5 +41,16 @@ void main() {
       expect(offset.dx, 242);
       expect(offset.dy, 174);
     });
+
+    test('pins a child larger than the canvas to the top left', () {
+      final Offset offset = resolveAlignedOffset(
+        canvasSize: canvasSize,
+        childSize: const Size(400, 300),
+        alignment: Alignment.bottomRight,
+        padding: const EdgeInsets.all(8),
+      );
+
+      expect(offset, Offset.zero);
+    });
   });
 }

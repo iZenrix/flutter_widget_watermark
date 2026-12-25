@@ -114,6 +114,7 @@ class WidgetWatermark {
     ImageOutputFormat format = ImageOutputFormat.png,
     int jpegQuality = 95,
   }) async {
+    _checkJpegQuality(format, jpegQuality);
     final Uint8List watermarkBytes = await _renderer.render(
       context: context,
       child: watermark,
@@ -163,7 +164,7 @@ class WidgetWatermark {
         throw UnsupportedError('Use applyMultipleToBytes() for WatermarkMode.multi.');
     }
 
-    return encodeUiImage(output, format: format, jpegQuality: jpegQuality);
+    return _encodeAndDispose(output, format: format, jpegQuality: jpegQuality);
   }
 
   static Future<Uint8List> applyMultipleToBytes({
@@ -174,6 +175,7 @@ class WidgetWatermark {
     ImageOutputFormat format = ImageOutputFormat.png,
     int jpegQuality = 95,
   }) async {
+    _checkJpegQuality(format, jpegQuality);
     final ui.Image image = await composeMultiWatermark(
       sourceBytes: imageBytes,
       items: watermarks,
@@ -185,7 +187,25 @@ class WidgetWatermark {
       ),
     );
 
-    return encodeUiImage(image, format: format, jpegQuality: jpegQuality);
+    return _encodeAndDispose(image, format: format, jpegQuality: jpegQuality);
+  }
+
+  static void _checkJpegQuality(ImageOutputFormat format, int jpegQuality) {
+    if (format == ImageOutputFormat.jpeg) {
+      RangeError.checkValueInInterval(jpegQuality, 1, 100, 'jpegQuality');
+    }
+  }
+
+  static Future<Uint8List> _encodeAndDispose(
+    ui.Image image, {
+    required ImageOutputFormat format,
+    required int jpegQuality,
+  }) async {
+    try {
+      return await encodeUiImage(image, format: format, jpegQuality: jpegQuality);
+    } finally {
+      image.dispose();
+    }
   }
 
   static Future<Uint8List> _downloadImageBytes(

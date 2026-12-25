@@ -31,7 +31,7 @@ Or add it manually to `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_widget_watermark: ^0.1.0
+  flutter_widget_watermark: ^0.1.1
 ```
 
 Then run:
